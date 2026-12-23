@@ -13,6 +13,10 @@ on:
     paths:
       - "SKILL.md"
       - "references/**"
+      - "templates/**"
+      - "slash-commands/**"
+      - "schemas/**"
+      - "assets/glossary.md"
       - "DISCLAIMER.md"
       - "LICENSE"
       - "scripts/build-skill-zip.sh"
@@ -23,6 +27,10 @@ on:
     paths:
       - "SKILL.md"
       - "references/**"
+      - "templates/**"
+      - "slash-commands/**"
+      - "schemas/**"
+      - "assets/glossary.md"
       - "DISCLAIMER.md"
       - "LICENSE"
       - "scripts/build-skill-zip.sh"
