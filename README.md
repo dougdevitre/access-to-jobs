@@ -7,7 +7,7 @@
 
 **AI-powered Workforce Navigator** — open-source, state-deployable workforce development skill for Claude AI.
 
-> Part of **[Access To](https://dougdevitre.github.io/access-to/)** — open-source tools for the access gaps that matter most. [See all projects →](https://dougdevitre.github.io/access-to/about.html#pillars) Built by [CoTrackPro](https://cotrackpro.com).
+> Part of **[Access To](https://dougdevitre.org/)** — open-source tools for the access gaps that matter most. [See all projects →](https://dougdevitre.org/about.html#pillars) Built by [CoTrackPro](https://cotrackpro.com).
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Skill Version](https://img.shields.io/badge/version-4.2.3-blue.svg)](CHANGELOG.md)
