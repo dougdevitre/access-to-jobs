@@ -2,6 +2,20 @@
 
 All notable changes to Access to Jobs are documented here.
 
+## [Unreleased]
+
+### Added
+- `features.json` — the feature list: all 40 slash commands plus the application email (Module 4), each with who it is for, what it asks, the skill files it reads, what it produces, how it will run in a web app (content, tool or assistant) and a risk level. The format and the check live in the hub repo (`dougdevitre/access-to`)
+- CI job "Feature list matches the skill" — fails when a slash command has no feature, a feature names a file that is missing, a reference or template belongs to no feature, or the install file lacks a file a feature reads
+- SKILL.md: a short SLASH COMMANDS section, and rows in the reference file table for the commands, the three template files, the schemas and the glossary
+- 3 slash-command cases in `evals/trigger-eval.json` (`/resume` with context, `/intake`, `/wdfeedback`)
+
+### Changed
+- The install file (`dist/access-to-jobs.zip`) now also holds `slash-commands/`, `templates/`, `schemas/` and `assets/glossary.md`. Before this, the 40 commands and the output templates were in the repo but never reached a person who installed the skill
+- `scripts/build-skill-zip.sh` fails if SKILL.md names a file under those folders that is not in the zip
+
+---
+
 ## [4.2.3] — 2026-04-09
 
 ### Added

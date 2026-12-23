@@ -1,0 +1,858 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dougdevitre/access-to/main/.github/schemas/features.schema.json",
+  "format": 1,
+  "skill": "access-to-jobs",
+  "skill_file": "SKILL.md",
+  "updated": "2026-12-23",
+  "languages": ["en", "es"],
+  "audiences": [
+    {"id": "job-seeker", "label": "Job seeker"},
+    {"id": "staff", "label": "Job center or community staff"},
+    {"id": "hr-manager", "label": "HR or hiring manager"}
+  ],
+  "command_sources": ["slash-commands/commands.md"],
+  "cover": ["references", "templates"],
+  "features": [
+    {
+      "id": "eligible",
+      "command": "/eligible",
+      "title": "See which job programs to ask about",
+      "summary": "Answer two questions and get a list of programs to ask your local job center about. General information only. It does not decide if you qualify.",
+      "group": "Start here",
+      "audience": ["job-seeker", "staff"],
+      "mode": "tool",
+      "prompt": "I live in {state}. This describes my situation: {situation}. Which workforce programs should I ask about, and what is my first step? I know this is general information and not a decision about whether I qualify.",
+      "inputs": [
+        {"id": "state", "label": "Your state", "type": "text", "required": true},
+        {"id": "situation", "label": "What describes you? Pick any that fit", "type": "multichoice", "personal": true, "options": ["Out of work", "Laid off or got a layoff notice", "Working but need better pay or hours", "Age 16 to 24", "Veteran or military spouse", "Have a disability", "Get SNAP, TANF or Medicaid", "Coming home after jail or prison", "No high school diploma yet"], "help": "Skip anything you would rather not share."}
+      ],
+      "references": ["references/state-programs.md", "references/barrier-populations.md"],
+      "output": {"type": "list", "formats": ["copy", "print"]},
+      "risk": "medium",
+      "evals": ["evals/population-routing-eval.json", "evals/trigger-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "programs",
+      "command": "/programs",
+      "title": "Browse job and training programs",
+      "summary": "A plain list of workforce programs and who each one serves. Program details are for Missouri. Other states get national links.",
+      "group": "Start here",
+      "audience": ["job-seeker", "staff"],
+      "mode": "content",
+      "prompt": "List the workforce programs that could help me, and tell me which office to contact first. I live in {state}.",
+      "inputs": [
+        {"id": "state", "label": "Your state", "type": "text"}
+      ],
+      "references": ["references/state-programs.md"],
+      "output": {"type": "list", "formats": ["copy", "print"]},
+      "risk": "low",
+      "evals": ["evals/trigger-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "coach",
+      "command": "/coach",
+      "title": "Get a full coaching session",
+      "summary": "A readiness score, your top three gaps, one thing to do today and a 7-day plan.",
+      "group": "Start here",
+      "audience": ["job-seeker"],
+      "mode": "assistant",
+      "prompt": "Coach me on my job search. The job I want: {target_job}. My situation: {situation}. Score my readiness, name my top three gaps, give me one thing to do today, and build a 7-day plan.",
+      "inputs": [
+        {"id": "target_job", "label": "The job you want", "type": "text", "required": true},
+        {"id": "situation", "label": "Your situation in a few words", "type": "longtext", "personal": true, "help": "For example: laid off last month, five years in retail."}
+      ],
+      "references": [
+        "references/jobseeker-experience.md",
+        "references/action-plan-template.md",
+        "references/barrier-populations.md"
+      ],
+      "output": {"type": "document", "formats": ["copy", "print"]},
+      "risk": "low",
+      "evals": ["evals/trigger-eval.json", "evals/edge-cases-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "ready",
+      "command": "/ready",
+      "title": "Score my job readiness",
+      "summary": "Rate yourself in seven areas. See your score out of 35, your biggest gaps and what to fix first.",
+      "group": "Start here",
+      "audience": ["job-seeker", "staff"],
+      "mode": "tool",
+      "prompt": "Score my job readiness for this job: {target_job}. My ratings from 1 (needs work) to 5 (strong): resume {resume}, cover letter {cover_letter}, skills match {skills_match}, applications {applications}, interview practice {interview_practice}, job programs {program_enrollment}, online presence {online_presence}. Give my total out of 35, my top three gaps and one thing to do today.",
+      "inputs": [
+        {"id": "target_job", "label": "The job you want", "type": "text", "required": true},
+        {"id": "resume", "label": "Your resume", "type": "choice", "required": true, "options": ["1", "2", "3", "4", "5"], "help": "1 = none or very old. 3 = general, not fitted to the job. 5 = fitted to the job posting."},
+        {"id": "cover_letter", "label": "Your cover letter", "type": "choice", "required": true, "options": ["1", "2", "3", "4", "5"], "help": "1 = none. 3 = a general template. 5 = written for this job."},
+        {"id": "skills_match", "label": "How well your skills match the job", "type": "choice", "required": true, "options": ["1", "2", "3", "4", "5"], "help": "1 = under 40% of what the posting asks. 3 = about 60%. 5 = 80% or more."},
+        {"id": "applications", "label": "Applications you send", "type": "choice", "required": true, "options": ["1", "2", "3", "4", "5"], "help": "1 = 0 to 2 sent. 3 = 5 to 10 a week. 5 = 10 or more, with follow-ups."},
+        {"id": "interview_practice", "label": "Interview practice", "type": "choice", "required": true, "options": ["1", "2", "3", "4", "5"], "help": "1 = never practiced. 3 = looked at some questions. 5 = practiced full answers out loud."},
+        {"id": "program_enrollment", "label": "Job programs", "type": "choice", "required": true, "options": ["1", "2", "3", "4", "5"], "help": "1 = none. 3 = know about programs. 5 = enrolled in one."},
+        {"id": "online_presence", "label": "Online presence", "type": "choice", "required": true, "options": ["1", "2", "3", "4", "5"], "help": "1 = no LinkedIn. 3 = a basic profile. 5 = a complete, active profile."}
+      ],
+      "references": ["references/jobseeker-experience.md", "templates/output-templates.md"],
+      "output": {"type": "score", "formats": ["copy", "print"]},
+      "risk": "low",
+      "evals": ["evals/trigger-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "match",
+      "command": "/match",
+      "title": "Find jobs that fit me",
+      "summary": "Five jobs that fit your skills, with the reason for each and whether it is a now, next or later goal. Wage and demand figures are for Missouri.",
+      "group": "Start here",
+      "audience": ["job-seeker", "staff"],
+      "mode": "assistant",
+      "prompt": "Suggest five jobs that fit me. My skills and past jobs: {skills}. Where I live: {location}. My experience: {experience}. For each job, say why it fits and whether it is a now, next or later goal.",
+      "inputs": [
+        {"id": "skills", "label": "Your skills and past jobs", "type": "longtext", "required": true, "personal": true},
+        {"id": "location", "label": "Your city or county, and state", "type": "text", "required": true},
+        {"id": "experience", "label": "Your experience", "type": "choice", "options": ["Just starting out", "Some experience", "Many years of experience"]}
+      ],
+      "references": [
+        "references/state-labor-market.md",
+        "references/local-area.md",
+        "references/barrier-populations.md"
+      ],
+      "output": {"type": "list", "formats": ["copy", "print"]},
+      "risk": "low",
+      "evals": ["evals/output-quality-eval.json", "evals/trigger-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "resume",
+      "command": "/resume",
+      "title": "Build or update my resume",
+      "summary": "A one-page resume fitted to the job you want. It uses only what you tell it.",
+      "group": "Apply",
+      "audience": ["job-seeker"],
+      "mode": "assistant",
+      "prompt": "Help me build a resume for this job: {target_job}. The job posting, if I have it: {job_posting}. My work history: {work_history}. My education and training: {education}. Use only what I have told you. Do not add anything I did not say.",
+      "inputs": [
+        {"id": "target_job", "label": "The job you want", "type": "text", "required": true},
+        {"id": "job_posting", "label": "The job posting, pasted here", "type": "longtext", "help": "Optional. Leave out anything you do not want to share."},
+        {"id": "work_history", "label": "Your work history: jobs, dates and what you did", "type": "longtext", "required": true, "personal": true},
+        {"id": "education", "label": "Your education, training and certificates", "type": "text", "personal": true}
+      ],
+      "references": ["references/resume-template.md", "templates/output-templates.md"],
+      "output": {"type": "document", "formats": ["copy", "print", "download"]},
+      "risk": "low",
+      "evals": [
+        "evals/output-quality-eval.json",
+        "evals/edge-cases-eval.json",
+        "evals/trigger-eval.json"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "cover",
+      "command": "/cover",
+      "title": "Write a cover letter",
+      "summary": "A short cover letter, three or four paragraphs, written for one job.",
+      "group": "Apply",
+      "audience": ["job-seeker"],
+      "mode": "assistant",
+      "prompt": "Write a cover letter for this job: {target_job}. The job posting, if I have it: {job_posting}. The experience I most want them to see: {key_experience}. Keep it to three or four short paragraphs and use only what I have told you.",
+      "inputs": [
+        {"id": "target_job", "label": "The job you want", "type": "text", "required": true},
+        {"id": "job_posting", "label": "The job posting, pasted here", "type": "longtext", "help": "Optional. Leave out anything you do not want to share."},
+        {"id": "key_experience", "label": "The experience you most want the employer to see", "type": "longtext", "required": true, "personal": true}
+      ],
+      "references": ["references/cover-letter-template.md", "templates/output-templates.md"],
+      "output": {"type": "document", "formats": ["copy", "print", "download"]},
+      "risk": "low",
+      "evals": ["evals/trigger-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "apply-email",
+      "title": "Write the email that goes with my application",
+      "summary": "A short email to send with your resume.",
+      "group": "Apply",
+      "audience": ["job-seeker"],
+      "mode": "assistant",
+      "prompt": "Write a short email to send with my application for this job: {target_job} at {employer}. Tone: {tone}. Keep it under 150 words.",
+      "inputs": [
+        {"id": "target_job", "label": "The job you want", "type": "text", "required": true},
+        {"id": "employer", "label": "The employer", "type": "text"},
+        {"id": "tone", "label": "Tone", "type": "choice", "options": ["Professional", "Confident", "Friendly"]}
+      ],
+      "references": ["templates/email-templates.md", "templates/output-templates.md"],
+      "output": {"type": "document", "formats": ["copy"]},
+      "risk": "low",
+      "status": "planned"
+    },
+    {
+      "id": "apply",
+      "command": "/apply",
+      "title": "Make a full application package",
+      "summary": "A fitted resume, a cover letter and the email to send them, in one go.",
+      "group": "Apply",
+      "audience": ["job-seeker"],
+      "mode": "assistant",
+      "prompt": "Make my full application package for this job posting: {job_posting}. My work history: {work_history}. My education and training: {education}. Give me a fitted resume, a cover letter and a short email to send them. Use only what I have told you.",
+      "inputs": [
+        {"id": "job_posting", "label": "The job posting, pasted here", "type": "longtext", "required": true},
+        {"id": "work_history", "label": "Your work history: jobs, dates and what you did", "type": "longtext", "required": true, "personal": true},
+        {"id": "education", "label": "Your education, training and certificates", "type": "text", "personal": true}
+      ],
+      "references": [
+        "references/resume-template.md",
+        "references/cover-letter-template.md",
+        "templates/email-templates.md",
+        "templates/output-templates.md"
+      ],
+      "output": {"type": "document", "formats": ["copy", "print", "download"]},
+      "risk": "low",
+      "evals": ["evals/trigger-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "quick",
+      "command": "/quick",
+      "title": "Apply fast",
+      "summary": "A short summary of you, a cover note and an email, for when you need to apply today.",
+      "group": "Apply",
+      "audience": ["job-seeker"],
+      "mode": "assistant",
+      "prompt": "I need to apply fast. The job posting: {job_posting}. My background: {background}. Give me a short summary of me, a brief cover note and an email to send.",
+      "inputs": [
+        {"id": "job_posting", "label": "The job posting, pasted here", "type": "longtext", "required": true},
+        {"id": "background", "label": "Your background in a few lines", "type": "longtext", "required": true, "personal": true}
+      ],
+      "references": [
+        "references/resume-template.md",
+        "references/cover-letter-template.md",
+        "templates/email-templates.md"
+      ],
+      "output": {"type": "document", "formats": ["copy"]},
+      "risk": "low",
+      "evals": ["evals/output-quality-eval.json", "evals/trigger-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "followup",
+      "command": "/followup",
+      "title": "Write a follow-up email",
+      "summary": "A polite check-in, under 100 words, to send 7 to 10 days after you apply.",
+      "group": "Apply",
+      "audience": ["job-seeker"],
+      "mode": "assistant",
+      "prompt": "Write a follow-up email about my application for {target_job} at {employer}. I applied on {date_applied}. Keep it under 100 words.",
+      "inputs": [
+        {"id": "target_job", "label": "The job you want", "type": "text", "required": true},
+        {"id": "employer", "label": "The employer", "type": "text"},
+        {"id": "date_applied", "label": "The date you applied", "type": "date"}
+      ],
+      "references": ["templates/email-templates.md", "templates/output-templates.md"],
+      "output": {"type": "document", "formats": ["copy"]},
+      "risk": "low",
+      "evals": ["evals/trigger-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "thankyou",
+      "command": "/thankyou",
+      "title": "Write a thank-you email after an interview",
+      "summary": "A thank-you note to send within a day of your interview.",
+      "group": "Apply",
+      "audience": ["job-seeker"],
+      "mode": "assistant",
+      "prompt": "Write a thank-you email for my interview for {target_job}. What we talked about: {talked_about}. Keep it short and mention one thing from our conversation.",
+      "inputs": [
+        {"id": "target_job", "label": "The job you want", "type": "text", "required": true},
+        {"id": "talked_about", "label": "What you talked about in the interview", "type": "longtext"}
+      ],
+      "references": ["templates/email-templates.md", "templates/output-templates.md"],
+      "output": {"type": "document", "formats": ["copy"]},
+      "risk": "low",
+      "status": "planned"
+    },
+    {
+      "id": "track",
+      "command": "/track",
+      "title": "Track my applications",
+      "summary": "Keep a simple list of where you applied, when, and what comes next.",
+      "group": "Apply",
+      "audience": ["job-seeker", "staff"],
+      "mode": "tool",
+      "prompt": "Start an application tracker for me as a table. First row: employer {employer}, job {job_title}, applied on {date_applied}, status {status}, next step {next_step}. Keep the table so I can add rows.",
+      "inputs": [
+        {"id": "employer", "label": "The employer", "type": "text", "required": true},
+        {"id": "job_title", "label": "The job", "type": "text", "required": true},
+        {"id": "date_applied", "label": "The date you applied", "type": "date"},
+        {"id": "status", "label": "Where it stands", "type": "choice", "options": ["Applied", "Interview scheduled", "Interviewed", "Offer", "Not selected", "Withdrawn"]},
+        {"id": "next_step", "label": "Your next step", "type": "text"}
+      ],
+      "references": ["templates/output-templates.md", "schemas/application-tracker.json"],
+      "output": {"type": "table", "formats": ["copy", "print", "download"]},
+      "risk": "low",
+      "status": "planned"
+    },
+    {
+      "id": "interview",
+      "command": "/interview",
+      "title": "Practice for an interview",
+      "summary": "Five likely questions for your job, with example answers and coaching tips.",
+      "group": "Interviews and offers",
+      "audience": ["job-seeker"],
+      "mode": "assistant",
+      "prompt": "Help me get ready for an interview for this job: {target_job}. The job posting, if I have it: {job_posting}. Give me five likely questions, a strong example answer for each, and tips.",
+      "inputs": [
+        {"id": "target_job", "label": "The job you want", "type": "text", "required": true},
+        {"id": "job_posting", "label": "The job posting, pasted here", "type": "longtext", "help": "Optional. Leave out anything you do not want to share."}
+      ],
+      "references": ["templates/output-templates.md"],
+      "output": {"type": "document", "formats": ["copy", "print"]},
+      "risk": "low",
+      "evals": [
+        "evals/output-quality-eval.json",
+        "evals/trigger-eval.json",
+        "evals/edge-cases-eval.json"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "fair",
+      "command": "/fair",
+      "title": "Get ready for a job fair",
+      "summary": "What to do before, during and after a hiring event, with a 30-second introduction written for you.",
+      "group": "Interviews and offers",
+      "audience": ["job-seeker"],
+      "mode": "assistant",
+      "prompt": "Help me get ready for a job fair. The kind of work I want: {target_job}. My background: {background}. Give me a checklist for before, during and after, and a 30-second introduction I can say.",
+      "inputs": [
+        {"id": "target_job", "label": "The kind of work you want", "type": "text", "required": true},
+        {"id": "background", "label": "Your background in a few lines", "type": "longtext", "personal": true}
+      ],
+      "references": ["references/jobseeker-experience.md"],
+      "output": {"type": "checklist", "formats": ["copy", "print"]},
+      "risk": "low",
+      "status": "planned"
+    },
+    {
+      "id": "salary",
+      "command": "/salary",
+      "title": "Plan a pay conversation",
+      "summary": "What to say when you talk about pay, and how to judge an offer. Wage figures are for Missouri. General information, not financial advice.",
+      "group": "Interviews and offers",
+      "audience": ["job-seeker"],
+      "mode": "assistant",
+      "prompt": "Help me talk about pay for this job: {target_job}. Where I live: {location}. The offer, if I have one: {offer}. Tell me a fair range, what to say, and what to ask about benefits. I know this is general information, not financial advice.",
+      "inputs": [
+        {"id": "target_job", "label": "The job you want", "type": "text", "required": true},
+        {"id": "location", "label": "Your city or county, and state", "type": "text"},
+        {"id": "offer", "label": "The offer, if you have one", "type": "text"}
+      ],
+      "references": ["references/jobseeker-experience.md", "references/state-labor-market.md"],
+      "output": {"type": "document", "formats": ["copy", "print"]},
+      "risk": "medium",
+      "evals": [
+        "evals/output-quality-eval.json",
+        "evals/trigger-eval.json",
+        "evals/edge-cases-eval.json"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "totalcomp",
+      "command": "/totalcomp",
+      "title": "Compare job offers by total pay and benefits",
+      "summary": "Add up pay, benefits and paid time off for two offers and see which is worth more. General information, not financial advice.",
+      "group": "Interviews and offers",
+      "audience": ["job-seeker"],
+      "mode": "tool",
+      "prompt": "Compare two job offers by total pay and benefits. Offer A: {offer_a}, pay {pay_a} a year, employer-paid benefits worth {benefits_a} a year, {days_off_a} paid days off. Offer B: {offer_b}, pay {pay_b} a year, employer-paid benefits worth {benefits_b} a year, {days_off_b} paid days off. Show a table and say which is worth more.",
+      "inputs": [
+        {"id": "offer_a", "label": "First offer: employer and job", "type": "text", "required": true},
+        {"id": "pay_a", "label": "First offer: yearly pay in dollars", "type": "number", "required": true},
+        {"id": "benefits_a", "label": "First offer: yearly value of benefits the employer pays", "type": "number", "help": "Health, dental, vision and life insurance, the retirement match and other benefits."},
+        {"id": "days_off_a", "label": "First offer: paid days off each year", "type": "number", "help": "Vacation, sick days and paid holidays."},
+        {"id": "offer_b", "label": "Second offer: employer and job", "type": "text", "required": true},
+        {"id": "pay_b", "label": "Second offer: yearly pay in dollars", "type": "number", "required": true},
+        {"id": "benefits_b", "label": "Second offer: yearly value of benefits the employer pays", "type": "number", "help": "Health, dental, vision and life insurance, the retirement match and other benefits."},
+        {"id": "days_off_b", "label": "Second offer: paid days off each year", "type": "number", "help": "Vacation, sick days and paid holidays."}
+      ],
+      "references": ["references/jobseeker-experience.md", "templates/output-templates.md"],
+      "output": {"type": "table", "formats": ["copy", "print"]},
+      "risk": "medium",
+      "status": "planned"
+    },
+    {
+      "id": "hired",
+      "command": "/hired",
+      "title": "Plan my first 90 days at a new job",
+      "summary": "A 30, 60 and 90-day plan to help you keep the job, with early warning signs to watch for.",
+      "group": "Interviews and offers",
+      "audience": ["job-seeker"],
+      "mode": "assistant",
+      "prompt": "I got a job as {job_title}, starting {start_date}. Build my plan for the first 30, 60 and 90 days. Things I am worried about: {worries}.",
+      "inputs": [
+        {"id": "job_title", "label": "Your new job", "type": "text", "required": true},
+        {"id": "start_date", "label": "Your start date", "type": "date"},
+        {"id": "worries", "label": "Anything you are worried about", "type": "longtext", "personal": true}
+      ],
+      "references": ["references/jobseeker-experience.md"],
+      "output": {"type": "document", "formats": ["copy", "print"]},
+      "risk": "low",
+      "evals": ["evals/trigger-eval.json", "evals/edge-cases-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "linkedin",
+      "command": "/linkedin",
+      "title": "Build my LinkedIn profile",
+      "summary": "A headline, an About section and what to list under experience and skills.",
+      "group": "Interviews and offers",
+      "audience": ["job-seeker"],
+      "mode": "assistant",
+      "prompt": "Help me build my LinkedIn profile for this kind of job: {target_job}. My work history: {work_history}. Write a headline and an About section, and tell me what to put under experience and skills. Use only what I have told you.",
+      "inputs": [
+        {"id": "target_job", "label": "The job you want", "type": "text", "required": true},
+        {"id": "work_history", "label": "Your work history: jobs, dates and what you did", "type": "longtext", "required": true, "personal": true}
+      ],
+      "references": ["references/jobseeker-experience.md", "templates/output-templates.md"],
+      "output": {"type": "document", "formats": ["copy"]},
+      "risk": "low",
+      "status": "planned"
+    },
+    {
+      "id": "plan",
+      "command": "/plan",
+      "title": "Get a 7-day job search plan",
+      "summary": "A task or two for each day of the next week, set to how soon you need work.",
+      "group": "Plan and train",
+      "audience": ["job-seeker"],
+      "mode": "assistant",
+      "prompt": "Build me a 7-day job search plan for this job: {target_job}. How soon I need work: {urgency}. Give me one or two tasks for each day.",
+      "inputs": [
+        {"id": "target_job", "label": "The job you want", "type": "text", "required": true},
+        {"id": "urgency", "label": "How soon you need work", "type": "choice", "options": ["I need work right away", "I need work in the next month or two", "I am exploring"]}
+      ],
+      "references": ["references/action-plan-template.md"],
+      "output": {"type": "checklist", "formats": ["copy", "print"]},
+      "risk": "low",
+      "status": "planned"
+    },
+    {
+      "id": "train",
+      "command": "/train",
+      "title": "Find training and credentials",
+      "summary": "The shortest training path to the job you want, and ways to pay for it. Training and funding details are for Missouri.",
+      "group": "Plan and train",
+      "audience": ["job-seeker", "staff"],
+      "mode": "assistant",
+      "prompt": "What is the shortest training path to this job: {target_job}? My education so far: {education}. I live in {state}. Tell me the credential I need, how long it takes and ways to pay for it.",
+      "inputs": [
+        {"id": "target_job", "label": "The job or field you want", "type": "text", "required": true},
+        {"id": "education", "label": "Your education so far", "type": "text", "personal": true},
+        {"id": "state", "label": "Your state", "type": "text"}
+      ],
+      "references": ["references/state-training-pathways.md"],
+      "output": {"type": "list", "formats": ["copy", "print"]},
+      "risk": "low",
+      "evals": [
+        "evals/output-quality-eval.json",
+        "evals/trigger-eval.json",
+        "evals/edge-cases-eval.json"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "local",
+      "command": "/local",
+      "title": "See my local job center and area",
+      "summary": "Your local workforce office, major employers and local programs. Missouri only.",
+      "group": "Plan and train",
+      "audience": ["job-seeker", "staff"],
+      "mode": "content",
+      "prompt": "Show me the workforce office, major employers and local programs for {place}.",
+      "inputs": [
+        {"id": "place", "label": "Your county or city", "type": "text", "required": true}
+      ],
+      "references": ["references/local-area.md"],
+      "output": {"type": "list", "formats": ["copy", "print"]},
+      "risk": "low",
+      "status": "planned"
+    },
+    {
+      "id": "glossary",
+      "command": "/glossary",
+      "title": "Look up workforce terms",
+      "summary": "Plain meanings for job center terms and abbreviations.",
+      "group": "Plan and train",
+      "audience": ["job-seeker", "staff", "hr-manager"],
+      "mode": "content",
+      "prompt": "What does this workforce term mean, in plain words: {term}?",
+      "inputs": [
+        {"id": "term", "label": "A term or abbreviation", "type": "text"}
+      ],
+      "references": ["assets/glossary.md"],
+      "output": {"type": "answer", "formats": ["copy"]},
+      "risk": "low",
+      "status": "planned"
+    },
+    {
+      "id": "help",
+      "command": "/help",
+      "title": "See every command",
+      "summary": "The full list of shortcuts and what each one does.",
+      "group": "Plan and train",
+      "audience": ["job-seeker", "staff", "hr-manager"],
+      "mode": "content",
+      "prompt": "Show me the list of slash commands and what each one does.",
+      "references": ["slash-commands/commands.md"],
+      "output": {"type": "list", "formats": ["copy", "print"]},
+      "risk": "low",
+      "status": "planned"
+    },
+    {
+      "id": "govresume",
+      "command": "/govresume",
+      "title": "Build a government or federal resume",
+      "summary": "A resume in the longer format government jobs ask for, with hours a week and exact dates.",
+      "group": "Government jobs",
+      "audience": ["job-seeker"],
+      "mode": "assistant",
+      "prompt": "Build a federal-style resume for this position: {position}. The vacancy announcement, if I have it: {announcement}. My work history: {work_history}. Use only what I have told you.",
+      "inputs": [
+        {"id": "position", "label": "The position and grade", "type": "text", "required": true},
+        {"id": "announcement", "label": "The vacancy announcement, pasted here", "type": "longtext"},
+        {"id": "work_history", "label": "Your work history", "type": "longtext", "required": true, "personal": true, "help": "For each job: employer, month and year you started and ended, hours a week, what you did."}
+      ],
+      "references": ["references/public-service-hiring.md", "templates/output-templates.md"],
+      "output": {"type": "document", "formats": ["copy", "print", "download"]},
+      "risk": "low",
+      "evals": ["evals/public-service-eval.json", "evals/trigger-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "ksa",
+      "command": "/ksa",
+      "title": "Write KSA statements",
+      "summary": "Answers to knowledge, skills and abilities questions, built from your own examples.",
+      "group": "Government jobs",
+      "audience": ["job-seeker"],
+      "mode": "assistant",
+      "prompt": "Write a KSA statement for this requirement: {ksa}. My example: {example}. Use the context, challenge, action, result format and only what I have told you.",
+      "inputs": [
+        {"id": "ksa", "label": "The KSA or question from the announcement", "type": "longtext", "required": true},
+        {"id": "example", "label": "A time you showed this: what happened, what you did, the result", "type": "longtext", "required": true, "personal": true}
+      ],
+      "references": ["references/public-service-hiring.md", "templates/output-templates.md"],
+      "output": {"type": "document", "formats": ["copy", "print"]},
+      "risk": "low",
+      "evals": ["evals/public-service-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "govapply",
+      "command": "/govapply",
+      "title": "Checklist for a government job application",
+      "summary": "Each step and document for a federal, state or local government application.",
+      "group": "Government jobs",
+      "audience": ["job-seeker"],
+      "mode": "tool",
+      "prompt": "Give me a checklist for applying to a {level} government job. Veteran or military spouse: {veteran}. Include what to do before I apply, the documents I need and what happens after.",
+      "inputs": [
+        {"id": "level", "label": "Level of government", "type": "choice", "required": true, "options": ["Federal", "State", "City or county"]},
+        {"id": "veteran", "label": "Are you a veteran or military spouse?", "type": "yesno", "personal": true, "help": "Veterans may get preference. Skip this if you would rather not say."}
+      ],
+      "references": ["references/public-service-hiring.md"],
+      "output": {"type": "checklist", "formats": ["copy", "print"]},
+      "risk": "low",
+      "evals": ["evals/public-service-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "intake",
+      "command": "/intake",
+      "title": "Run a first-visit intake",
+      "summary": "A short script and a screening checklist that point to the right programs in the first ten minutes. Program routing is for Missouri.",
+      "group": "Staff tools",
+      "audience": ["staff"],
+      "mode": "tool",
+      "prompt": "Staff intake. Work status: {work_status}. Unemployment benefits: {on_ui}. Veteran or military family: {veteran}. SNAP, TANF or Medicaid: {public_assistance}. Layoff of 25 or more: {mass_layoff}. Under 24: {under_24}. No diploma: {no_diploma}. Shared a disability: {disability}. Shared a conviction record: {record}. Which programs should I screen for, how urgent is it, and what are the next three steps?",
+      "inputs": [
+        {"id": "work_status", "label": "Work status", "type": "choice", "required": true, "personal": true, "options": ["Employed", "Laid off", "Out of work for a while"]},
+        {"id": "on_ui", "label": "Getting unemployment benefits?", "type": "yesno", "personal": true},
+        {"id": "veteran", "label": "Veteran, active military or military spouse?", "type": "yesno", "personal": true},
+        {"id": "public_assistance", "label": "Getting SNAP, TANF or Medicaid?", "type": "yesno", "personal": true},
+        {"id": "mass_layoff", "label": "Part of a layoff of 25 or more people?", "type": "yesno", "personal": true},
+        {"id": "under_24", "label": "Under age 24?", "type": "yesno", "personal": true},
+        {"id": "no_diploma", "label": "No high school diploma?", "type": "yesno", "personal": true},
+        {"id": "disability", "label": "Shared a disability and asked for help with it?", "type": "yesno", "personal": true, "help": "Answer yes only if the person raised it."},
+        {"id": "record", "label": "Shared a conviction record and asked for help with it?", "type": "yesno", "personal": true, "help": "Answer yes only if the person raised it. Never ask them to disclose it."}
+      ],
+      "references": [
+        "references/staff-workflows.md",
+        "references/barrier-populations.md",
+        "schemas/jobseeker-intake.json"
+      ],
+      "output": {"type": "checklist", "formats": ["copy", "print"]},
+      "risk": "medium",
+      "evals": ["evals/edge-cases-eval.json", "evals/population-routing-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "casenote",
+      "command": "/casenote",
+      "title": "Write a case note",
+      "summary": "A clear case note from your appointment notes, ready to paste into your case system.",
+      "group": "Staff tools",
+      "audience": ["staff"],
+      "mode": "assistant",
+      "prompt": "Write a case note from these appointment notes: {notes}. Services provided: {services}. Keep it factual and ready to paste into our case system.",
+      "inputs": [
+        {"id": "notes", "label": "What happened in the appointment", "type": "longtext", "required": true, "personal": true, "help": "Use initials or a number, not a full name."},
+        {"id": "services", "label": "Services provided", "type": "text"}
+      ],
+      "references": [
+        "references/staff-workflows.md",
+        "templates/output-templates.md",
+        "schemas/case-note.json"
+      ],
+      "output": {"type": "document", "formats": ["copy"]},
+      "risk": "medium",
+      "evals": ["evals/output-quality-eval.json", "evals/trigger-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "refer",
+      "command": "/refer",
+      "title": "Draft a referral letter",
+      "summary": "A referral letter to a partner program, such as vocational rehabilitation or adult education.",
+      "group": "Staff tools",
+      "audience": ["staff"],
+      "mode": "assistant",
+      "prompt": "Draft a referral letter to {refer_to}. Why I am referring this person: {reason}. Share only what the partner needs to know.",
+      "inputs": [
+        {"id": "refer_to", "label": "The program or agency", "type": "text", "required": true},
+        {"id": "reason", "label": "Why you are referring this person", "type": "longtext", "required": true, "personal": true, "help": "Share only what the partner needs to know. Use initials or a number, not a full name."}
+      ],
+      "references": [
+        "references/staff-workflows.md",
+        "templates/output-templates.md",
+        "templates/email-templates.md"
+      ],
+      "output": {"type": "document", "formats": ["copy", "print"]},
+      "risk": "medium",
+      "status": "planned"
+    },
+    {
+      "id": "pitch",
+      "command": "/pitch",
+      "title": "Get an employer outreach script",
+      "summary": "What to say to an employer about on-the-job training, tax credits, bonding or apprenticeships. Program details are for Missouri.",
+      "group": "Staff tools",
+      "audience": ["staff"],
+      "mode": "assistant",
+      "prompt": "Give me a script to pitch {program} to this employer: {employer}. Keep it short enough for a phone call and include answers to likely objections.",
+      "inputs": [
+        {"id": "program", "label": "The program", "type": "choice", "required": true, "options": ["On-the-job training (OJT)", "Incumbent worker training (IWT)", "Work Opportunity Tax Credit (WOTC)", "Federal bonding", "Apprenticeship"]},
+        {"id": "employer", "label": "The employer or industry", "type": "text"}
+      ],
+      "references": ["references/staff-workflows.md"],
+      "output": {"type": "document", "formats": ["copy", "print"]},
+      "risk": "low",
+      "evals": ["evals/output-quality-eval.json", "evals/trigger-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "workshop",
+      "command": "/workshop",
+      "title": "Run a workshop",
+      "summary": "A ready script with agenda, timing and handouts for six job search workshops.",
+      "group": "Staff tools",
+      "audience": ["staff"],
+      "mode": "content",
+      "prompt": "Give me the facilitator guide for this workshop: {topic}. Include the agenda, the timing and what to hand out.",
+      "inputs": [
+        {"id": "topic", "label": "The workshop", "type": "choice", "required": true, "options": ["Resume in 60 minutes", "Interview skills", "Job search basics", "LinkedIn for job seekers", "Money basics for new workers", "Hiring best practices for managers"]}
+      ],
+      "references": ["references/jobseeker-experience.md", "templates/workshop-templates.md"],
+      "output": {"type": "document", "formats": ["copy", "print"]},
+      "risk": "low",
+      "status": "planned"
+    },
+    {
+      "id": "jobdesc",
+      "command": "/jobdesc",
+      "title": "Write a job description",
+      "summary": "A clear, inclusive job description with duties, qualifications and an equal opportunity statement.",
+      "group": "Hiring manager tools",
+      "audience": ["hr-manager"],
+      "mode": "assistant",
+      "prompt": "Write a job description for {position} in {department}. Required qualifications: {qualifications}. Use plain, inclusive language and include an equal opportunity statement.",
+      "inputs": [
+        {"id": "position", "label": "The position", "type": "text", "required": true},
+        {"id": "department", "label": "Department or agency", "type": "text"},
+        {"id": "qualifications", "label": "Required qualifications", "type": "longtext"}
+      ],
+      "references": ["references/hr-manager-toolkit.md", "templates/output-templates.md"],
+      "output": {"type": "document", "formats": ["copy", "print", "download"]},
+      "risk": "medium",
+      "evals": ["evals/public-service-eval.json", "evals/trigger-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "interviewguide",
+      "command": "/interviewguide",
+      "title": "Build a structured interview guide",
+      "summary": "The same job-related questions for every candidate, with what a strong answer sounds like.",
+      "group": "Hiring manager tools",
+      "audience": ["hr-manager"],
+      "mode": "assistant",
+      "prompt": "Build a structured interview guide for {position}. Skills to test: {competencies}. Give the same job-related questions for every candidate and what a strong answer sounds like.",
+      "inputs": [
+        {"id": "position", "label": "The position", "type": "text", "required": true},
+        {"id": "competencies", "label": "Skills to test", "type": "multichoice", "options": ["Customer or public service", "Problem solving", "Teamwork", "Compliance and accountability", "Leadership", "Adaptability"]}
+      ],
+      "references": ["references/hr-manager-toolkit.md"],
+      "output": {"type": "document", "formats": ["copy", "print"]},
+      "risk": "medium",
+      "evals": ["evals/public-service-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "scorecard",
+      "command": "/scorecard",
+      "title": "Make a candidate scorecard",
+      "summary": "A 1-to-5 rating sheet with a clear description for each score, so every candidate is rated the same way.",
+      "group": "Hiring manager tools",
+      "audience": ["hr-manager"],
+      "mode": "assistant",
+      "prompt": "Make an interview scorecard for {position} with {count} skills to rate. Use a 1-to-5 scale with a clear description for each score.",
+      "inputs": [
+        {"id": "position", "label": "The position", "type": "text", "required": true},
+        {"id": "count", "label": "How many skills to rate", "type": "number", "help": "Five is the usual number."}
+      ],
+      "references": ["references/hr-manager-toolkit.md", "templates/output-templates.md"],
+      "output": {"type": "table", "formats": ["copy", "print", "download"]},
+      "risk": "medium",
+      "evals": ["evals/public-service-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "onboard",
+      "command": "/onboard",
+      "title": "Plan a new hire's first 90 days",
+      "summary": "A first-week checklist and manager check-ins at 30, 60 and 90 days.",
+      "group": "Hiring manager tools",
+      "audience": ["hr-manager"],
+      "mode": "assistant",
+      "prompt": "Build an onboarding plan for a new {position} starting {start_date}. Include a first-week checklist and manager check-ins at 30, 60 and 90 days.",
+      "inputs": [
+        {"id": "position", "label": "The position", "type": "text", "required": true},
+        {"id": "start_date", "label": "The start date", "type": "date"}
+      ],
+      "references": ["references/hr-manager-toolkit.md"],
+      "output": {"type": "checklist", "formats": ["copy", "print"]},
+      "risk": "low",
+      "evals": ["evals/public-service-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "hrdashboard",
+      "command": "/hrdashboard",
+      "title": "Build an HR performance dashboard",
+      "summary": "A quarterly dashboard from your own numbers: hiring, retention, training and more.",
+      "group": "Hiring manager tools",
+      "audience": ["hr-manager"],
+      "mode": "assistant",
+      "prompt": "Build an HR performance dashboard for {period} from these numbers: {metrics}. Show each measure, how it compares with a common benchmark, and what to watch.",
+      "inputs": [
+        {"id": "period", "label": "The quarter or period", "type": "text"},
+        {"id": "metrics", "label": "Your numbers for the period", "type": "longtext", "required": true, "help": "For example: open positions, days to fill, turnover, training hours. Do not include names."}
+      ],
+      "references": [
+        "references/hr-manager-toolkit.md",
+        "templates/output-templates.md",
+        "schemas/hr-metrics.json"
+      ],
+      "output": {"type": "table", "formats": ["copy", "print", "download"]},
+      "risk": "medium",
+      "status": "planned"
+    },
+    {
+      "id": "workday",
+      "command": "/workday",
+      "title": "Write content for a Workday field",
+      "summary": "Text sized for a Workday field, ready to paste. Covers hiring, onboarding, reviews, pay changes, job changes and separations. A manager must check and own every word.",
+      "group": "Workday content",
+      "audience": ["hr-manager"],
+      "mode": "assistant",
+      "prompt": "Write Workday content for this field: {field}. The details: {details}. Keep it factual, job-related and within the usual length for that field.",
+      "inputs": [
+        {"id": "field", "label": "The Workday field", "type": "choice", "required": true, "options": ["Job requisition", "Interview feedback", "Onboarding task", "Performance review", "Goal", "Pay change reason", "Job change reason", "Separation record"]},
+        {"id": "details", "label": "The details", "type": "longtext", "required": true, "personal": true, "help": "Use initials or a number, not a full name."}
+      ],
+      "references": ["references/workday-workflows.md"],
+      "output": {"type": "document", "formats": ["copy"]},
+      "risk": "high",
+      "review": {"role": "HR director or employment counsel"},
+      "evals": ["evals/trigger-eval.json"],
+      "status": "planned"
+    },
+    {
+      "id": "wdjob",
+      "command": "/wdjob",
+      "title": "Write a Workday job requisition",
+      "summary": "A posting title, job description and qualifications sized for Workday fields.",
+      "group": "Workday content",
+      "audience": ["hr-manager"],
+      "mode": "assistant",
+      "prompt": "Write Workday job requisition content for {position} in {department}. Qualifications: {qualifications}. Give the posting title, the description and the qualifications, each within Workday's usual field limits.",
+      "inputs": [
+        {"id": "position", "label": "The position", "type": "text", "required": true},
+        {"id": "department", "label": "Department or agency", "type": "text"},
+        {"id": "qualifications", "label": "Required qualifications", "type": "longtext"}
+      ],
+      "references": ["references/workday-workflows.md", "references/hr-manager-toolkit.md"],
+      "output": {"type": "document", "formats": ["copy"]},
+      "risk": "medium",
+      "status": "planned"
+    },
+    {
+      "id": "wdreview",
+      "command": "/wdreview",
+      "title": "Draft Workday performance review comments",
+      "summary": "Review comments built from the facts you give. A manager must check and own every word.",
+      "group": "Workday content",
+      "audience": ["hr-manager"],
+      "mode": "assistant",
+      "prompt": "Draft Workday performance review comments for a {role}. What they did this period: {facts}. Keep every comment factual, job-related and tied to an example I gave.",
+      "inputs": [
+        {"id": "role", "label": "The employee's role", "type": "text", "required": true},
+        {"id": "facts", "label": "What the employee did this period: results, examples, goals met or missed", "type": "longtext", "required": true, "personal": true, "help": "Use initials or a number, not a full name."}
+      ],
+      "references": ["references/workday-workflows.md"],
+      "output": {"type": "document", "formats": ["copy"]},
+      "risk": "high",
+      "review": {"role": "HR director or employment counsel"},
+      "status": "planned"
+    },
+    {
+      "id": "wdfeedback",
+      "command": "/wdfeedback",
+      "title": "Write Workday interview feedback",
+      "summary": "Interview feedback tied to the job's requirements and to what the candidate said. The interviewer must check and own every word.",
+      "group": "Workday content",
+      "audience": ["hr-manager"],
+      "mode": "assistant",
+      "prompt": "Write Workday interview feedback for a {position} candidate. My notes: {observations}. Tie each point to a job requirement and to something the candidate said. Leave out anything that is not job-related.",
+      "inputs": [
+        {"id": "position", "label": "The position", "type": "text", "required": true},
+        {"id": "observations", "label": "What the candidate said and did, by question", "type": "longtext", "required": true, "personal": true, "help": "Use initials or a number, not a full name."}
+      ],
+      "references": ["references/workday-workflows.md"],
+      "output": {"type": "document", "formats": ["copy"]},
+      "risk": "high",
+      "review": {"role": "HR director or employment counsel"},
+      "status": "planned"
+    }
+  ]
+}

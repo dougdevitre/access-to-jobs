@@ -243,6 +243,8 @@ access-to-jobs/
 ├── CONTRIBUTING.md                   Contribution guidelines + content standards
 ├── DEPLOYMENT.md                     Step-by-step state deployment guide
 ├── CHANGELOG.md                      Version history (v1.0 → v4.0)
+├── features.json                     Feature list: every feature once (CI checks it
+│                                     against the commands and the install file)
 ├── .gitignore
 │
 ├── references/                       CORE KNOWLEDGE (loaded by modules)
@@ -288,11 +290,11 @@ access-to-jobs/
 │   └── guia-rapida-es.md             Guía rápida en español
 │
 ├── evals/                            EVALUATION + TESTING
-│   ├── trigger-eval.json             20 skill triggering test cases
+│   ├── trigger-eval.json             26 skill triggering test cases
 │   ├── population-routing-eval.json  12 multi-population edge cases
 │   ├── output-quality-eval.json      8 output quality checklists
 │   ├── negative-eval.json            12 should-NOT-trigger test cases
-│   ├── edge-cases-eval.json          15 ambiguous/boundary scenarios
+│   ├── edge-cases-eval.json          19 ambiguous/boundary scenarios
 │   └── public-service-eval.json      14 government + HR manager test cases
 │
 ├── states/                           STATE IMPLEMENTATIONS

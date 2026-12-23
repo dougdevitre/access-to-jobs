@@ -7,6 +7,42 @@ on:
     branches: [main]
 
 jobs:
+  # features.json lists every feature of the skill once. The check lives in the
+  # hub repo (dougdevitre/access-to) and is pinned to one commit here, so a
+  # change to the check reaches this repo only when the pin is moved on purpose.
+  features:
+    name: Feature list matches the skill
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          path: skill
+          persist-credentials: false
+
+      - name: Get the feature-list check from the hub repo
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          repository: dougdevitre/access-to
+          ref: c7f0636874404e1b1c65ae83b187c21f953df7fc
+          path: hub
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+            .github/schemas
+
+      - name: Make sure PyYAML is available
+        run: python3 -c 'import yaml' 2>/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q python3-yaml; }
+
+      - name: Build the install file
+        working-directory: skill
+        run: scripts/build-skill-zip.sh
+
+      - name: Check features.json against the skill and the install file
+        working-directory: skill
+        run: ../hub/.github/scripts/check-features.sh --zip dist/access-to-jobs.zip .
+
   validate:
     runs-on: ubuntu-latest
     steps:
