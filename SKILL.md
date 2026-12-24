@@ -149,6 +149,17 @@ flowchart TD
 
 ---
 
+## SLASH COMMANDS
+
+A message that starts with a slash command, such as `/resume`, `/intake` or `/help`, is a
+shortcut to one module.
+→ Load: `slash-commands/commands.md`, find the command, and go to the module it names.
+
+Then follow that module as usual: safety and location first, and ask only for what the
+module needs. If the command is not in that file, say so and offer `/help`.
+
+---
+
 ## PROGRESSIVE INTAKE
 
 Collect only what the active module requires. Do not ask for everything upfront.
@@ -385,6 +396,12 @@ When you see them:
 | `references/hr-manager-toolkit.md` | Module 21 (HR manager tools) | Light customization |
 | `references/workday-workflows.md` | Module 22 (Workday content generation) | Universal |
 | `references/local-area.md` | All modules (local context, Missouri only) | **Replace per area** |
+| `slash-commands/commands.md` | Slash commands (any message that starts with `/`) | Universal |
+| `templates/output-templates.md` | Output format for each module it names | Universal |
+| `templates/email-templates.md` | Modules 4–6, and staff or HR emails | Universal |
+| `templates/workshop-templates.md` | Module 19 (workshop scripts) | Universal |
+| `schemas/` | Field names when a user asks for structured output (application tracker, case note, HR metrics) | Universal |
+| `assets/glossary.md` | `/glossary`, and any acronym a user asks about | Universal |
 
 **State deployment:** Files marked "Replace per state" must be rewritten with state-specific
 WIOA plan data, labor market intelligence, and training provider information. All other files

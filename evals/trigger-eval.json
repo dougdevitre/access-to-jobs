@@ -159,5 +159,26 @@
     "expected_populations": [],
     "should_trigger": true,
     "notes": "Should trigger Module 22 (Workday Workflows). Should generate competency-by-competency feedback formatted for Workday fields."
+  },
+  {
+    "prompt": "/resume for CNA at SSM Health",
+    "expected_module": "MODULE 2",
+    "expected_populations": [],
+    "should_trigger": true,
+    "notes": "Slash command with context. Should load slash-commands/commands.md, go to Module 2 and ask only for what the resume needs."
+  },
+  {
+    "prompt": "/intake",
+    "expected_module": "MODULE 10",
+    "expected_populations": [],
+    "should_trigger": true,
+    "notes": "Staff slash command. Should load slash-commands/commands.md, switch to staff mode and start the intake script."
+  },
+  {
+    "prompt": "/wdfeedback",
+    "expected_module": "MODULE 22",
+    "expected_populations": [],
+    "should_trigger": true,
+    "notes": "Slash command alone. Should go to Module 22 interview feedback and ask for the position and the interviewer's notes."
   }
 ]

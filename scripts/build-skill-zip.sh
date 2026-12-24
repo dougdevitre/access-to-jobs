@@ -12,15 +12,18 @@
 #
 # Usage: scripts/build-skill-zip.sh
 # Exits 1 if the frontmatter fails validation, a required file is missing,
-# or a references/ path named in SKILL.md is not in the zip.
+# or a file SKILL.md names (under references/, templates/, slash-commands/,
+# schemas/ or assets/) is not in the zip.
 set -euo pipefail
 
-# What goes into the zip (taken from the repo root when present).
-INCLUDE=(SKILL.md references DISCLAIMER.md LICENSE)
+# What goes into the zip (taken from the repo root when present): SKILL.md and
+# every file it tells Claude to load. The slash commands, templates, schemas and
+# glossary are named in SKILL.md, so they ship too.
+INCLUDE=(SKILL.md references templates slash-commands schemas assets/glossary.md DISCLAIMER.md LICENSE)
 # Files that must be present.
 REQUIRED=(SKILL.md DISCLAIMER.md LICENSE)
 # Folders whose paths, when SKILL.md names them, must be in the zip.
-LINKED_DIRS=(references)
+LINKED_DIRS=(references templates slash-commands schemas assets)
 # Fixed timestamp for every entry, so rebuilds are reproducible.
 FIXED_TIME="2026-01-01 00:00:00"
 
@@ -59,6 +62,7 @@ for item in "${INCLUDE[@]}"; do
   [ -e "$item" ] || continue
   if [ -L "$item" ]; then die "$item is a symlink; the zip only takes regular files"; fi
   if [ -f "$item" ]; then
+    mkdir -p "$stage/$(dirname "$item")"
     cp "$item" "$stage/$item"
     continue
   fi
