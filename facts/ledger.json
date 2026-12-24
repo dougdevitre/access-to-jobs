@@ -6,8 +6,8 @@
       "id": "usajobs-resume-page-limit",
       "claim": "USAJOBS accepts federal resumes of no more than two pages and will not let you upload or build a longer one",
       "value": "limited to 2 pages on USAJOBS",
-      "source": "https://help.usajobs.gov/faq/application/documents/resume/page-limit",
-      "verified_on": "2026-10-23",
+      "source": "https://usajobshelp.opm.gov/hc/en-us/articles/52839989720851-How-do-I-write-a-resume-for-a-federal-job",
+      "verified_on": "2026-12-23",
       "recheck_days": 90,
       "files": ["references/public-service-hiring.md"]
     },
@@ -17,7 +17,7 @@
       "value": "WOTC expired for workers who begin work after December 31, 2025",
       "match": ["expired for workers who begin work after December 31, 2025", "expired after 12/31/2025"],
       "source": "https://www.everycrsreport.com/files/2026-05-13_R43729_ab1bd03cea785873d6fc358b07e7fde0d2d5254c.html",
-      "verified_on": "2026-10-23",
+      "verified_on": "2026-12-23",
       "recheck_days": 90,
       "files": [
         "assets/glossary.md",
@@ -35,7 +35,7 @@
       "claim": "Trade Adjustment Assistance has accepted no new petitions since the termination provision took effect on July 1, 2022; only workers certified and separated by June 30, 2022 may still qualify",
       "value": "no new petitions since July 1, 2022",
       "source": "https://www.dol.gov/agencies/eta/tradeact",
-      "verified_on": "2026-10-23",
+      "verified_on": "2026-12-23",
       "recheck_days": 90,
       "files": [
         "references/local-area.md",
