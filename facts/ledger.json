@@ -89,12 +89,12 @@
       "files": ["SKILL.md"]
     },
     {
-      "id": "mo-minimum-wage-2026",
-      "claim": "Missouri minimum wage is $15.00 per hour from January 1, 2026, and HB 567 (2025) ended the annual CPI adjustment",
+      "id": "mo-minimum-wage-2027",
+      "claim": "Missouri minimum wage stays at $15.00 per hour from January 1, 2027 through December 31, 2027, and the rate is no longer adjusted each year by the CPI",
       "value": "$15.00/hour",
-      "source": "https://labor.mo.gov/news/press-releases/minimum-wage-increases-1500-hour-2026",
-      "verified_on": "2026-10-23",
-      "recheck_on": "2027-01-01",
+      "source": "https://labor.mo.gov/news/press-releases/minimum-wage-1500-hour-remains-effect-2027",
+      "verified_on": "2026-12-23",
+      "recheck_on": "2028-01-01",
       "files": ["references/jobseeker-experience.md"]
     }
   ]
